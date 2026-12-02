@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Une side quest sur TouchGrace</title>
+<meta property="og:title" content="Une side quest sur TouchGrace">
+<meta property="og:description" content="Chaque matin à 8 h 30, une side quest pour sortir de ta routine.">
+<meta property="og:image" content="https://dansitbon.github.io/touchgrace-legal/logo.png">
+<meta name="theme-color" content="#FF5A2C">
+<style>
+  :root { --cream:#FFFBF3; --ink:#2B1812; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px;
+    background:linear-gradient(160deg,#FF5A2C,#FF3D8B); color:var(--cream);
+    font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-align:center; }
+  .wrap { width:100%; max-width:380px; }
+  .logo { width:84px; height:84px; border-radius:22px; box-shadow:0 8px 24px rgba(43,24,18,.25); }
+  .brand { font-weight:800; font-size:26px; letter-spacing:-.6px; margin:12px 0 18px; }
+  .tag { display:inline-block; background:var(--cream); color:var(--ink); transform:rotate(-2deg);
+    font-family:"Bradley Hand","Segoe Print",cursive; font-weight:700; padding:4px 12px; border-radius:6px; }
+  h1 { font-size:24px; line-height:1.25; letter-spacing:-.3px; margin:18px 0 8px; overflow-wrap:anywhere; }
+  p { margin:0 0 26px; opacity:.92; }
+  a.btn { display:block; padding:15px 18px; border-radius:16px; font-weight:800; text-decoration:none; margin-top:12px; }
+  .primary { background:var(--cream); color:#F5452A; }
+  .ghost { border:2px solid rgba(255,251,243,.7); color:var(--cream); }
+  .legal { margin-top:28px; font-size:12px; opacity:.8; }
+  .legal a { color:var(--cream); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="">
+  <div class="brand">TouchGrace</div>
+  <span class="tag">une side quest par jour</span>
+  <h1 id="title">Une side quest a été réussie.</h1>
+  <p>Et toi, tu relèves la tienne ? Chaque matin à 8 h 30, une nouvelle tombe.</p>
+  <a class="btn primary" id="open" href="#">Ouvrir dans TouchGrace</a>
+  <a class="btn ghost" href="https://uqnukcrgkmojuaqfctpu.supabase.co/functions/v1/go?c=partage_telecharger">Télécharger TouchGrace</a>
+  <div class="legal"><a href="conditions.html">Conditions</a> · <a href="confidentialite.html">Confidentialité</a></div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var p = (q.get('p') || '').toLowerCase();
+  var u = (q.get('u') || '').toLowerCase();
+  var okP = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(p);
+  var okU = /^[a-z0-9_.]{3,20}$/.test(u);
+  if (okU) document.getElementById('title').textContent = '@' + u + ' a réussi sa side quest.';
+  var open = document.getElementById('open');
+  if (okP) open.href = 'touchgrace://side-quest/' + p;
+  else open.style.display = 'none';
+})();
+</script>
+</body>
+</html>
